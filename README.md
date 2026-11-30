@@ -49,13 +49,15 @@ This guide covers two things:
 1. **Building the Android APK** and installing it on a phone.
 2. **Setting up the Spotify Developer Dashboard** so "Connect Spotify" actually works for a specific person (e.g. handing the app to someone else).
 
+> **Setting up from a fresh clone?** Start with **[SETUP.md](SETUP.md)** — a checklist of every file, setting, and account the app needs that isn't stored in git.
+
 ---
 
 ## 1. Build the APK (Android)
 
 ### Prerequisites
-- **Node.js** 18+
-- **JDK 17**
+- **Node.js** 22.11+
+- **JDK 17+**
 - **Android SDK** (via Android Studio is easiest)
 - The project targets `compileSdk`/`targetSdk` **36**, `minSdk` **24**.
 
@@ -76,7 +78,7 @@ android/app/build/outputs/apk/release/app-release.apk
 
 This APK is **self-contained** — the JavaScript is bundled in, so it runs without Metro or a computer attached.
 
-> **Signing note:** the release build is signed with the project's `android/app/debug.keystore`. That's fine for sideloading the APK to a phone, but it is **not** suitable for publishing to the Google Play Store (you'd generate your own upload keystore for that).
+> **Signing note:** unless you add a private `android/keystore.properties` (see [SETUP.md](SETUP.md#2-files-you-must-create-or-edit)), the release build is signed with the project's `android/app/debug.keystore`. That's fine for sideloading the APK to a phone, but it is **not** suitable for publishing to the Google Play Store.
 
 ### Install it on a phone
 1. Transfer `app-release.apk` to the phone (USB, Google Drive, email, WhatsApp, etc.).
